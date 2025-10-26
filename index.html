@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>ÁREO • Handgelesenes Olivenöl aus Portugal</title>
+  <meta name="description" content="ÁREO ist handgelesenes portugiesisches Olivenöl in limitierten Batches. Erste Kaltpressung, naturtrüb, nummerierte Abfüllung. Shop kommt bald. / Shop coming soon." />
+
+  <style>
+    :root {
+      --bg-dark: #0f0f0f;
+      --text-light: #f5f5f5;
+      --gold: #c9a456;
+      --muted: #9a9a9a;
+      --border: rgba(255,255,255,0.08);
+      --olive-green: #4a5f3a; /* dezentes Naturgrün */
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header,
+    section,
+    footer {
+      width: 100%;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* NAVBAR */
+    .nav {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .brand-subrow {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .6rem;
+      font-weight: 400;
+      color: var(--text-light);
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    .olive-dot {
+      width: .5rem;
+      height: .5rem;
+      border-radius: 50%;
+      background: var(--olive-green);
+      box-shadow: 0 0 8px rgba(74,95,58,.6);
+      border: 1px solid var(--gold);
+    }
+
+    .nav-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: .5rem;
+    }
+
+    .nav-link-row {
+      display: flex;
+      gap: 1.5rem;
+      font-size: .75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+    }
+
+    .nav-link-row a:hover {
+      color: var(--text-light);
+    }
+
+    .coming-badge {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: .5rem .9rem;
+      font-size: .7rem;
+      border-radius: 999px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding-top: 3rem;
+      padding-bottom: 4rem;
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+        align-items: center;
+      }
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .hero-eyebrow {
+      color: var(--gold);
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: clamp(2rem, 2.5vw, 3rem);
+      line-height: 1.2;
+      font-weight: 400;
+      color: var(--text-light);
+      max-width: 18ch;
+    }
+
+    .accent-line {
+      height: 2px;
+      width: 3rem;
+      background: linear-gradient(to right, var(--gold), var(--olive-green));
+      box-shadow: 0 0 12px rgba(201,164,86,.5);
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 45ch;
+      line-height: 1.6;
+    }
+
+    .hero-desc b {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .dual-lang-block {
+      display: grid;
+      gap: .75rem;
+      font-size: .8rem;
+      line-height: 1.5;
+    }
+
+    .dual-lang-block .lang-label {
+      font-size: .6rem;
+      color: var(--olive-green);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: .2em;
+    }
+
+    .cta-row {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .cta-primary {
+      background: var(--gold);
+      color: #000;
+      border-radius: 999px;
+      padding: .8rem 1.2rem;
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      border: 0;
+    }
+
+    .cta-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-light);
+      border-radius: 999px;
+      padding: .8rem 1.2rem;
+      font-size: .8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    /* PRODUCT SHOWCASE CARD (Flasche + Box + Kanister) */
+    .hero-visual {
+      position: relative;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.08) 0%, rgba(0,0,0,0) 70%);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2rem;
+      min-height: 380px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .hero-visual {
+        min-height: 480px;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .product-collage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: nowrap;
+    }
+
+    /* Platzhalter-Styles für Beispielbilder */
+    .mock-item {
+      background: linear-gradient(#1a1a1a 0%, #000 100%);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: .75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 1rem;
+      text-align: center;
+      min-width: 90px;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0,0,0,.8);
+    }
+
+    .mock-item.small {
+      height: 140px;
+      width: 90px;
+    }
+
+    .mock-item.medium {
+      height: 180px;
+      width: 110px;
+    }
+
+    .mock-item.large {
+      height: 200px;
+      width: 130px;
+    }
+
+    /* Gold Logo Style */
+    .mock-logo {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: .8rem;
+      letter-spacing: .15em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .olive-badge {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      position: absolute;
+      top: .75rem;
+      left: .75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .5rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: .15em;
+    }
+
+    .olive-badge::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(201,164,86,.6);
+      bottom: 8px;
+      left: 9px;
+    }
+
+    .mock-caption {
+      font-size: .6rem;
+      line-height: 1.4;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: .75rem;
+    }
+
+    .mock-caption b {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .stats-block {
+      display: grid;
+      gap: 1.25rem;
+      font-size: .8rem;
+    }
+
+    .stat-box {
+      border-left: 2px solid var(--gold);
+      padding-left: 1rem;
+    }
+
+    .stat-number {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text-light);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: .8rem;
+      line-height: 1.4;
+    }
+
+    .stat-label span {
+      color: var(--olive-green);
+      font-weight: 500;
+    }
+
+    /* STORY / ORIGIN SECTION */
+    .story {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .story {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .story-headline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .story-eyebrow {
+      color: var(--gold);
+      font-size: .7rem;
+      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: .2em;
+    }
+
+    .story-title {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: clamp(1.5rem, 1.5vw, 2rem);
+      font-weight: 400;
+      line-height: 1.3;
+      max-width: 28ch;
+      color: var(--text-light);
+    }
+
+    .story-text-group {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .story-block {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      padding: 1.5rem;
+    }
+
+    .story-block-title {
+      color: var(--text-light);
+      font-size: .8rem;
+      font-weight: 600;
+      margin-bottom: .5rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .story-block-desc {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .story-block-desc b {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .leaf-accent {
+      color: var(--olive-green);
+      font-weight: 500;
+    }
+
+    /* CONTACT / FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 3rem;
+      padding-bottom: 5rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      footer .footer-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .footer-brand-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      font-family: "Times New Roman", Georgia, serif;
+    }
+
+    .footer-desc {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.5;
+      max-width: 42ch;
+      margin-top: .75rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-label {
+      font-size: .7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-weight: 500;
+      display: block;
+      margin-bottom: .5rem;
+    }
+
+    .footer-value {
+      font-size: 1rem;
+      color: var(--text-light);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .footer-legal {
+      color: var(--muted);
+      font-size: .7rem;
+      line-height: 1.4;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <div class="container nav">
+
+      <!-- Logo block left -->
+      <div class="brand-block">
+        <div class="brand-name">ÁREO</div>
+        <div class="brand-subrow">
+          <span class="olive-dot"></span>
+          <span>HANDGELESEN IN PORTUGAL</span>
+        </div>
+      </div>
+
+      <!-- Right side: nav + coming soon pill -->
+      <div class="nav-right">
+        <div class="nav-link-row">
+          <a href="#origin">Herkunft</a>
+          <a href="#products">Produkte</a>
+          <a href="#contact">Kontakt</a>
+        </div>
+        <div class="coming-badge">
+          Shop kommt bald · Shop coming soon
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-copy">
+      <div class="hero-eyebrow">LIMITIERTE ERNTE · LIMITED BATCH</div>
+
+      <h1 class="hero-title">
+        Extra natives Olivenöl, handgelesen in Portugal. Nummerierte Abfüllung.
+      </h1>
+
+      <div class="accent-line"></div>
+
+      <p class="hero-desc">
+        <b>ÁREO</b> ist ein portugiesisches Olivenöl aus kleiner Ernte. Geerntet bei Sonnenaufgang,
+        kalt gepresst unter 27°C, naturtrüb ungefiltert. Jede Flasche, jede Box, jeder Kanister:
+        nummeriert und rückverfolgbar.
+      </p>
+
+      <!-- bilingual block -->
+      <div class="dual-lang-block">
+        <div>
+          <div class="lang-label">DE</div>
+          <div>
+            Erste Kaltpressung · Säuregehalt 0,2 % ·
+            Kein Industrie-Blend. Reine Herkunft.
+          </div>
+        </div>
+        <div>
+          <div class="lang-label">EN</div>
+          <div>
+            First cold extraction · 0.2% acidity ·
+            Single origin. No industrial blend.
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="cta-primary" href="#products">
+          Produkte ansehen / View products
+        </a>
+        <a class="cta-secondary" href="#contact">
+          Kontakt / Contact
+        </a>
+      </div>
+    </div>
+
+    <!-- visual side -->
+    <div class="container hero-visual" id="products">
+      <div class="product-collage">
+        <!-- Bottle mock -->
+        <div class="mock-item medium">
+          <div class="olive-badge">
+            Á<br/>R<br/>É<br/>O
+          </div>
+          <div class="mock-logo">ÁREO<br/>500 ml</div>
+          <div class="mock-caption">
+            <b>Flasche</b><br/>
+            Handnummeriert
+          </div>
+        </div>
+
+        <!-- Box mock -->
+        <div class="mock-item large">
+          <div class="olive-badge">
+            5L
+          </div>
+          <div class="mock-logo">
+            ÁREO<br/>Bag-in-Box
+          </div>
+          <div class="mock-caption">
+            Limited Batch<br/>
+            <span style="color:var(--olive-green);font-weight:500;">Küchenservice</span>
+          </div>
+        </div>
+
+        <!-- Canister mock -->
+        <div class="mock-item small">
+          <div class="olive-badge">
+            5L
+          </div>
+          <div class="mock-logo">
+            ÁREO<br/>Alu-Kanister
+          </div>
+          <div class="mock-caption">
+            Gastro | Handel
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-block">
+        <div class="stat-box">
+          <div class="stat-number">0,2 %</div>
+          <div class="stat-label">Säuregehalt / acidity</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-number">Ernte 2025</div>
+          <div class="stat-label">
+            Erste Kaltpressung · <span>First cold press</span>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-number">Batch Nº 001</div>
+          <div class="stat-label">
+            Handgelesen in Portugal ·
+            <span>Hand-picked in Portugal</span>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-number">Shop bald</div>
+          <div class="stat-label">
+            Vorbestellung möglich ·
+            <span>Pre-orders available</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY / ORIGIN -->
+  <section class="story" id="origin">
+    <div class="container story-headline">
+      <div class="story-eyebrow">Herkunft · Origin</div>
+      <div class="story-title">
+        Vom Baum in die Flasche in weniger als 6 Stunden.
+      </div>
+      <div class="story-title" style="font-size:1rem; line-height:1.5; color:var(--muted); font-family:system-ui;">
+        We harvest at sunrise, press the same day, and bottle without filtering.
+        ÁREO is not blended mass oil. It’s traceable, living, green.
+      </div>
+    </div>
+
+    <div class="container story-text-group">
+      <div class="story-block">
+        <div class="story-block-title">Handernte / Hand-picked</div>
+        <div class="story-block-desc">
+          Unsere Oliven werden von Hand geerntet – kein Nacht-Schütteln mit Maschinen,
+          kein Stress für die Vögel in den Bäumen. Wir arbeiten respektvoll,
+          kleinräumig, bewusst. <span class="leaf-accent">Das ist unsere Naturlinie.</span>
+        </div>
+      </div>
+
+      <div class="story-block">
+        <div class="story-block-title">Ungefiltert / Unfiltered</div>
+        <div class="story-block-desc">
+          Wir füllen naturtrüb ab. Das bedeutet: mehr Polyphenole,
+          mehr Charakter, mehr <b>frisches Grün</b>. Ideal roh auf Brot,
+          Fisch, Burrata, Gemüse. Nicht zum Frittieren verschwenden.
+        </div>
+      </div>
+
+      <div class="story-block">
+        <div class="story-block-title">Limitierte Batches</div>
+        <div class="story-block-desc">
+          Jede Flasche trägt Nummer und Erntedatum.
+          Jede 5L-Box und jeder Kanister ist Teil einer klar definierten Charge.
+          Kein Industrie-Blend, keine anonyme Mischung – nur <b>Portugal</b>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact">
+    <div class="container footer-grid">
+
+      <div>
+        <div class="footer-brand-title">ÁREO</div>
+        <div class="footer-desc">
+          Portugiesisches Olivenöl · Erste Kaltpressung ·
+          Limitierte Abfüllung, naturtrüb.
+          Jede Einheit rückverfolgbar.
+        </div>
+        <div class="footer-desc" style="color:var(--olive-green); font-weight:500;">
+          Shop kommt bald · Shop coming soon
+        </div>
+      </div>
+
+      <div>
+        <span class="footer-label">Kontakt / Contact</span>
+        <div class="footer-value">
+          areo.organic@areo-olive.com
+        </div>
+
+        <div style="height:1rem;"></div>
+
+        <span class="footer-label">Instagram</span>
+        <div class="footer-value">
+          @areo.olive
+        </div>
+      </div>
+
+      <div>
+        <span class="footer-label">Für Gastronomie / Wholesale</span>
+        <div class="footer-value">
+          500 ml Flasche  
+          5 L Bag-in-Box  
+          5 L Alu-Kanister
+        </div>
+        <div style="color:var(--muted); font-size:.7rem; line-height:1.4; margin-top:.75rem; text-transform:uppercase; letter-spacing:.15em;">
+          Vorbestellungen per Mail
+        </div>
+      </div>
+
+    </div>
+
+    <div class="container footer-legal">
+      © 2025 ÁREO · Handgelesenes Olivenöl aus Portugal · Alle Rechte vorbehalten
+    </div>
+  </footer>
+
+</body>
+</html>
